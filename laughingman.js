@@ -7,7 +7,7 @@ firstSquare.style.left = "250px";
 firstSquare.style.top = "170px";
 
 firstSquare.addEventListener("click", () => {
-    alert("OMG YOU CLICKED ME");
+    alert("Im never going back to the village");
 
 });
 
@@ -40,7 +40,7 @@ firstSquare.addEventListener("mouseout", () => {
 
 Array.from(box.children).forEach(element => {
     
-    if(element.id === "square") return;
+    //if(element.id === "square") return;
      let dx = SPEED*(Math.random()*2-1);
     let dy = SPEED*(Math.random()*2-1);
     let x = parseInt(element.style.left);
@@ -51,7 +51,7 @@ Array.from(box.children).forEach(element => {
     element.style.backgroundColor = getColor();
     element.style.borderColor = getColor(); }
 
-        if(y<0 || y >= 350) {
+        if(y<0 || y >= 450) {
         dy *=-1;
     element.style.backgroundColor = getColor();
     element.style.borderColor = getColor(); }
