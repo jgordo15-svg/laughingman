@@ -1,4 +1,4 @@
-const SQUARE_COUNT = 3;
+const SQUARE_COUNT = 10;
 const TIMERSPEED = 10;
 const SPEED = 2;
 const firstSquare = document.querySelector("#square");
@@ -9,13 +9,14 @@ firstSquare.style.top = "170px";
 firstSquare.addEventListener("click", () => {
     alert("OMG YOU CLICKED ME");
 
-    function getColor() {
+});
+
+   function getColor() {
     return "rgb(" + Math.floor(Math.random() * 256) + ", " +
         Math.floor(Math.random() * 256) + ", " +
         Math.floor(Math.random() * 256) + ")";
 }
 
-});
 let box = document.querySelector("#box");
 for(let i = 0; i < SQUARE_COUNT; i++) {
     let square = document.createElement("img");
@@ -25,7 +26,7 @@ for(let i = 0; i < SQUARE_COUNT; i++) {
     square.style.left = "225px";
     square.style.top = "175px";
     square.addEventListener("mouseover", () => {
-    square.src = "Orochimaru.jpg";});
+    square.src = "orochimaru_50x50.jpg";});
 square.addEventListener("mouseout", () => {
     square.src = "laughing_man.jpg";});
     box.appendChild(square);
