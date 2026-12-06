@@ -1,13 +1,19 @@
 const SQUARE_COUNT = 3;
 const TIMERSPEED = 10;
 const SPEED = 2;
-const firstsquare = document.querySelector("#square");
+const firstSquare = document.querySelector("#square");
 
 firstSquare.style.left = "250px";
 firstSquare.style.top = "170px";
 
 firstSquare.addEventListener("click", () => {
     alert("OMG YOU CLICKED ME");
+
+    function getColor() {
+    return "rgb(" + Math.floor(Math.random() * 256) + ", " +
+        Math.floor(Math.random() * 256) + ", " +
+        Math.floor(Math.random() * 256) + ")";
+}
 
 });
 let box = document.querySelector("#box");
@@ -18,21 +24,36 @@ for(let i = 0; i < SQUARE_COUNT; i++) {
     square.className = "square";
     square.style.left = "225px";
     square.style.top = "175px";
+    square.addEventListener("mouseover", () => {
+    square.src = "Orochimaru.jpg";});
+square.addEventListener("mouseout", () => {
+    square.src = "laughing_man.jpg";});
     box.appendChild(square);
 }
 
-Array.from(box.chidren).forEach(element => {
+firstSquare.addEventListener("mouseover", () => {
+    firstSquare.style.backgroundColor = getColor();});
+
+firstSquare.addEventListener("mouseout", () => {
+    firstSquare.style.backgroundColor = "red";});
+
+Array.from(box.children).forEach(element => {
     
+    if(element.id === "square") return;
      let dx = SPEED*(Math.random()*2-1);
     let dy = SPEED*(Math.random()*2-1);
     let x = parseInt(element.style.left);
     let y = parseInt(element.style.top);
     setInterval(()=> {
       if(x<0 || x >= 450) {
-        dx *=-1; }
+        dx *=-1;
+    element.style.backgroundColor = getColor();
+    element.style.borderColor = getColor(); }
 
         if(y<0 || y >= 350) {
-        dy *=-1; }
+        dy *=-1;
+    element.style.backgroundColor = getColor();
+    element.style.borderColor = getColor(); }
 
         x = x+dx;
       y = y+dy;
